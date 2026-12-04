@@ -46,7 +46,14 @@ Require `drupal/core` with a range constraint instead. Managing
 Keep the constraint narrow enough to express what has actually been verified.
 The 2.x series uses `^10.6` rather than a wider range: a constraint that admits
 a core version the distribution has not been tested against will ship that
-version to any site whose root allows it.
+version to any site whose root allows it. The 3.x series uses `~11.4.14`
+(below 11.5) until 3.1 is tested on Drupal 11.5.
+
+**A core security release raises the floor; it does not add a patch.** After
+each Drupal 11.4 core security release, issue a 3.0.x release that changes only
+the lower bound, for example `~11.4.14` to `~11.4.15`, for `drupal/core`,
+`core-composer-scaffold` and `core-project-message`. A core patch file in the
+distribution fails to apply once a site has the fixed core.
 
 ## Composer update discipline
 
@@ -153,9 +160,10 @@ packages do not satisfy.)
 `composer why-not genero/kamihaya_cms NEW_VERSION`. It lists the packages whose
 locked versions fall outside the new release's constraints even though they
 still support the target core — a constraint the distribution narrowed, for
-example. The two core forms cannot see those. A core security release within
-the same minor leaves the distribution unchanged, so the update guides use two
-commands for it and three for a distribution release.
+example. The two core forms cannot see those. A site applying a core security
+release on its own, before the distribution's 3.0.x release, leaves the
+distribution unchanged, so the update guides use two commands for it and three
+for a distribution release.
 
 **Give every vendor package an explicit version**, in the form
 `vendor/package:~7.4.13`, taken from the `why-not` output. In this repository
@@ -259,8 +267,6 @@ Distinguish two cases in the documentation:
 
 | Package | Constraint | Resolves to | Revisit when |
 | --- | --- | --- | --- |
-| `drupal/field_group_table` | `^1.1@dev` | development branch | A stable release declaring `^11` is published. |
-| `drupal/webform_mautic` | `^2.0@dev` | development branch | A stable release declaring `^11` is published. |
 | `drupal/cloud` | `^8.0@beta` | beta | An 8.x stable release is published. |
 | `drupal/bootstrap_cloud` | `^7.0@beta` | beta | A 7.x stable release is published. |
 | `drupal/rigel` | `^8.0@beta` | beta | An 8.x stable release is published. |
@@ -302,7 +308,8 @@ unstable packages there complete — including packages the distribution does no
 require directly but receives at an unstable release through a dependency.
 
 A consequence of the flag is that the lock does not change when you add it.
-`field_group_table` stayed on its stable 1.1.0 until core moved to 11, because
+`field_group_table` (removed from the distribution in 3.0) stayed on its
+stable 1.1.0 until core moved to 11, because
 1.1.0 still satisfied `^1.1@dev` on Drupal 10. `Nothing to modify in lock file`
 is the expected result, not a failure.
 

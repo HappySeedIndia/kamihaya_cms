@@ -44,7 +44,7 @@ final Drupal 10 minor release.
   ```
 
   or require each of those packages itself with a stability flag, for example
-  `"drupal/field_group_table": "^1.1@dev"`. Without one of these, the update
+  `"drupal/cloud": "^8.0@beta"`. Without one of these, the update
   fails to resolve. `prefer-stable` is what makes Composer choose a stable
   release whenever one satisfies the constraint.
 - **Patching enabled in your root `composer.json`.** The distribution ships
@@ -77,8 +77,11 @@ final Drupal 10 minor release.
 
 | | 2.x | 3.0 |
 | --- | --- | --- |
-| Constraint | `^10.6` | `^11.4` |
-| Resolved | 10.6.x | 11.4.10 or later in the 11.4 series |
+| Constraint | `^10.6` | `~11.4.14` |
+| Resolved | 10.6.x | 11.4.14 or later in the 11.4 series |
+
+`~11.4.14` means 11.4.14 or later, but below 11.5. Drupal 11.5 is allowed by
+Kamihaya 3.1, after the distribution has been tested on it.
 
 ### Administration theme
 
@@ -148,13 +151,11 @@ selects the stable release if it satisfies the constraint, with no change to
 the distribution. `flag` is the exception: the distribution pins it to one
 exact beta release, so an update does not move it either.
 
-Five are new to this release. The others were already unstable in 2.x and are
+Three are new to this release. The others were already unstable in 2.x and are
 listed for completeness.
 
 | Package | State | Since |
 | --- | --- | --- |
-| `field_group_table` | development branch | 3.0 |
-| `webform_mautic` | development branch | 3.0 |
 | `cloud` | beta | 3.0 |
 | `bootstrap_cloud` | beta | 3.0 |
 | `rigel` | beta | 3.0 |
@@ -179,6 +180,30 @@ development, alpha, beta and release candidate — are not covered by drupal.org
 security advisories. And a development release is a moving branch: your lock
 records one commit of it, so the exact code your site runs depends on when the
 package was last updated.
+
+### Removed dependencies
+
+The distribution no longer requires `drupal/field_group_table` or
+`drupal/webform_mautic`. Neither has a release that supports Drupal 11, only
+a development branch, and the distribution does not enable either module.
+
+**If your site has either module enabled, require it in your root
+`composer.json` before you update**, for example:
+
+```
+composer require drupal/field_group_table:^1.1@dev --no-update
+```
+
+Otherwise the update removes the module's code while the module is still
+enabled. Check with:
+
+```
+drush pm:list --status=enabled | grep -E 'field_group_table|webform_mautic'
+```
+
+`drupal/field_group` (`^4.0`), which `field_group_table` used to bring in, is now
+required by the distribution directly, because its content type and
+paragraph type modules depend on it.
 
 ## Step 1 — Allow the symfony/runtime Composer plugin
 
@@ -231,7 +256,7 @@ change; only the version constraint does.
 
 ### 2b — The core constraint
 
-The distribution requires `drupal/core` at `^11.4`, but Composer applies the
+The distribution requires `drupal/core` at `~11.4.14`, but Composer applies the
 intersection with your root, so the distribution's constraint alone cannot
 raise core if your root still says `^10`.
 
@@ -384,7 +409,7 @@ Development versions such as `11.4.x-dev` do not match the pattern, so only the
 latest stable release is printed. The release list at
 drupal.org/project/drupal/releases shows the same.
 In the commands below, replace `TARGET` with that version, for example
-`11.4.10`.
+`11.4.14`.
 
 Three commands are needed:
 
@@ -645,17 +670,24 @@ permits the fixed release and only the lock is behind.
 ## Applying a core security release between distribution releases
 
 Drupal publishes core security fixes as patch releases of the current minor.
-This distribution requires `drupal/core` with a range constraint (`^11.4`)
+This distribution requires `drupal/core` with a range constraint (`~11.4.14`)
 rather than pinning `core-recommended`, so your site can take such a release as
-soon as it appears. **No new distribution release is needed, and none will be
-issued for a core-only security fix** — the responsibility and the control sit
-with your root `composer.json`.
+soon as it appears, without waiting for the distribution.
 
-### The constraint does not change
+### What the distribution releases
 
-`^11.4` already permits every 11.4.x patch, so a fix published as a later
-11.4.x release is within range. A constraint only changes to move to a new
-minor, never for a patch within the minor you are on.
+After each Drupal 11.4 core security release, the distribution issues a 3.0.x
+release that raises the lower bound of its core constraint to the fixed
+version, for example from `~11.4.14` to `~11.4.15`. It adds no patch files for
+core. A site cannot update the distribution to that release without also
+moving core to at least the fixed version.
+
+Apply it with the steps below, adding `genero/kamihaya_cms` to the
+`composer update` command, still without `-W`.
+
+The 3.0.x release may follow the core release by a few days. To take the fix
+immediately, update core alone with the same steps; the later 3.0.x release
+then requires nothing new. The upper bound stays below 11.5 until Kamihaya 3.1.
 
 ### Build the target list
 
