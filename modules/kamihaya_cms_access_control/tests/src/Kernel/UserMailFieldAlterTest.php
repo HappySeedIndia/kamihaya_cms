@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Drupal\Tests\kamihaya_cms_access_control\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests that the user mail field is altered to be display configurable.
- *
- * @group kamihaya_cms_access_control
  */
+#[Group('kamihaya_cms_access_control')]
+#[RunTestsInSeparateProcesses]
 class UserMailFieldAlterTest extends KernelTestBase {
 
   /**

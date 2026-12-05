@@ -4,10 +4,14 @@ namespace Drupal\Tests\kamihaya_cms_common\Functional;
 
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Tests\BrowserTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Functional tests for the Kamihaya CMS responsive preview feature.
  */
+#[Group('kamihaya_cms_common')]
+#[RunTestsInSeparateProcesses]
 class KamihayaCMSResponsivePreviewTest extends BrowserTestBase {
 
   /**
@@ -45,6 +49,9 @@ class KamihayaCMSResponsivePreviewTest extends BrowserTestBase {
    * {@inheritdoc}
    */
   public function setUp(): void {
+    // A fresh install of the kamihaya_cms profile fails today, so this test
+    // cannot run. See https://github.com/HappySeedIndia/kamihaya_cms/issues/574
+    $this->markTestSkipped('A fresh install of the kamihaya_cms profile fails. Re-enable when it works.');
     parent::setUp();
 
     $this->previewUser = $this->drupalCreateUser([

@@ -1,0 +1,75 @@
+name: PHPUnit
+
+# This repository is public. The workflow uses no stored secrets, runs with a
+# read-only token, and triggers on pull_request only (never
+# pull_request_target). Third-party actions are pinned to commit hashes.
+on:
+  pull_request:
+  push:
+    # Test every merge into develop.
+    branches: [develop]
+  schedule:
+    # Weekly, Monday 03:00 UTC, to catch new dependency releases.
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phpunit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # sonet and takenet run 8.3; issei, sengoku and sync run 8.4.
+        php: ['8.3', '8.4']
+    services:
+      mariadb:
+        # The version the maintained sites run.
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: drupal
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, pdo_mysql, pdo_sqlite, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache Composer downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ matrix.php }}-
+
+      - name: Build the test site
+        # Resolve fresh: composer.lock needs PHP 8.4.1 or newer.
+        run: scripts/tests/setup.sh --fresh
+
+      - name: Run PHPUnit
+        env:
+          SIMPLETEST_DB: mysql://root:root@127.0.0.1:3306/drupal
+        run: scripts/tests/phpunit.sh

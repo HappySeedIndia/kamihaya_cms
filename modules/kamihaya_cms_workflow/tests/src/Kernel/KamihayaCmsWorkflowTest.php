@@ -6,10 +6,14 @@ use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Config\InstallStorage;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\workflows\Entity\Workflow;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the Kamihaya workflow.
  */
+#[Group('kamihaya_cms_workflow')]
+#[RunTestsInSeparateProcesses]
 class KamihayaCmsWorkflowTest extends KernelTestBase {
 
   /**
