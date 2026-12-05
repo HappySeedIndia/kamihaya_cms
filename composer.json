@@ -34,7 +34,10 @@
             "drupal/core-project-message": true,
             "oomphinc/composer-installers-extender": true,
             "php-http/discovery": true,
-            "symfony/runtime": true
+            "symfony/runtime": true,
+            "phpstan/extension-installer": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "tbachert/spi": false
         }
     },
     "extra": {
@@ -206,5 +209,9 @@
         "npm-asset/chartjs-adapter-date-fns": "^3.0",
         "npm-asset/chartjs-plugin-datalabels": "^2.0",
         "npm-asset/jquery": "^2.2"
+    },
+    "require-dev": {
+        "composer/installers": "^2.3",
+        "drupal/core-dev": "~11.4.14"
     }
 }

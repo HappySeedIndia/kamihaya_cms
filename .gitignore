@@ -12,3 +12,4 @@ vendor
 web
 salt.txt
 .DS_Store
+/recipes
