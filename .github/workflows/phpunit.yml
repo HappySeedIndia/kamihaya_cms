@@ -1,8 +1,8 @@
 name: PHPUnit
 
 # This repository is public. The workflow uses no stored secrets, runs with a
-# read-only token, and triggers on pull_request only (never
-# pull_request_target). Third-party actions are pinned to commit hashes.
+# read-only token, and never uses pull_request_target. Third-party actions
+# are pinned to commit hashes.
 on:
   pull_request:
   push:
