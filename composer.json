@@ -109,7 +109,7 @@
     },
     "require": {
         "bower-asset/spectrum": "^1.8",
-        "cweagans/composer-patches": "^1.7",
+        "cweagans/composer-patches": "^2.0",
         "drupal/acquia_dam": "^1.0",
         "drupal/address": "^2.0",
         "drupal/addtoany": "^2.0",
