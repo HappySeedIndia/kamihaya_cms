@@ -14,3 +14,4 @@ dependencies:
   - 'drupal:views'
   - 'entity_reference_revisions:entity_reference_revisions'
   - 'paragraphs:paragraphs'
+  - 'kamihaya_cms:kamihaya_cms_common'
