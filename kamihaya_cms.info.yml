@@ -34,7 +34,6 @@ install:
   - file
   - views
   - views_ui
-  - tour
   - automated_cron
   - admin_toolbar
   - admin_toolbar_tools
