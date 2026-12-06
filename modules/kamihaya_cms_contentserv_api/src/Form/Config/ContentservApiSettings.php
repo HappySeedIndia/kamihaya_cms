@@ -38,6 +38,8 @@ class ContentservApiSettings extends ConfigFormBase {
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The factory for configuration objects.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\Core\Entity\EntityTypeBundleInfo $entity_type_bundleInfo
    *   The entity bundle info.
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager

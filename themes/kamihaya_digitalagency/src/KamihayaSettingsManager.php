@@ -27,6 +27,8 @@ class KamihayaSettingsManager extends SettingsManager {
    *   The theme manager.
    * @param \Drupal\Core\Extension\ModuleHandlerInterface $module_handler
    *   The module handler.
+   * @param \Drupal\Core\Extension\ThemeSettingsProvider $themeSettingsProvider
+   *   The theme settings provider.
    */
   public function __construct(ThemeManagerInterface $theme_manager, ModuleHandlerInterface $module_handler, protected ThemeSettingsProvider $themeSettingsProvider) {
     parent::__construct($theme_manager);
