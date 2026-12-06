@@ -5,6 +5,8 @@ core_version_requirement: ^10 || ^11
 package: 'Kamihaya CMS'
 
 dependencies:
+  - drupal:node
+  - drupal:text
   - drupal:responsive_preview
   - ckeditor5_plugin_pack:ckeditor5_plugin_pack
   - ckeditor5_plugin_pack_font:ckeditor5_plugin_pack_font
