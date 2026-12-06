@@ -104,6 +104,9 @@
             },
             "drupal/feeds": {
               "KD-491: Fix default value issue on translation during feed import": "https://raw.githubusercontent.com/HappySeedIndia/kamihaya_cms/refs/heads/develop/patches/feeds_fix_default_value_on_translation.patch"
+            },
+            "drupal/quick_node_clone": {
+                "https://www.drupal.org/project/quick_node_clone/issues/3536484": "https://git.drupalcode.org/project/quick_node_clone/-/commit/fdeb35fc.diff"
             }
         }
     },
