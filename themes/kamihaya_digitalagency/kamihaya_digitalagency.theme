@@ -657,7 +657,6 @@ function kamihaya_digitalagency_page_attachments_alter(array &$page) {
       $css_vars['footer']['--bs-footer-link-hover-color'] = kamihaya_digitalagency_get_setting('b5_footer_link_hover_color');
       if (empty(kamihaya_digitalagency_get_setting('b5_footer_link_active_color'))) {
         $css_vars['footer']['--bs-footer-link-active-color'] = kamihaya_digitalagency_get_setting('b5_footer_link_hover_color');
-        ;
       }
     }
     if (!empty(kamihaya_digitalagency_get_setting('b5_footer_link_active_color'))) {

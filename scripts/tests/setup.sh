@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Builds a standalone Drupal site from this repo so the profile's PHPUnit
-# tests can run. Used by CI (.github/workflows/phpunit.yml) and local runs.
+# tests can run. Used by CI (.github/workflows/tests.yml) and local runs.
 #
 # Usage: scripts/tests/setup.sh [--fresh]
 #   --fresh  Resolve dependencies again (composer update) instead of

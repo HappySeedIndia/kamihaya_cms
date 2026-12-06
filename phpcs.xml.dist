@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="kamihaya_cms">
+  <description>Drupal coding standards for the Kamihaya CMS profile.</description>
+
+  <file>modules</file>
+  <file>themes</file>
+  <file>kamihaya_cms.profile</file>
+  <file>kamihaya_cms.install</file>
+  <file>kamihaya_cms.info.yml</file>
+
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,txt,md,yml"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+
+  <!-- Show warnings, but fail only on errors. -->
+  <config name="ignore_warnings_on_exit" value="1"/>
+
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- Config entity properties must match their config schema keys, so they
+       keep snake_case names. -->
+  <rule ref="Drupal.NamingConventions.ValidVariableName.LowerCamelName">
+    <exclude-pattern>modules/kamihaya_cms_flag_alert/src/Entity/KamihayaFlag.php</exclude-pattern>
+  </rule>
+</ruleset>

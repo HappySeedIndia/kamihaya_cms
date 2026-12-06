@@ -19,7 +19,7 @@ class SpiralApi {
   use StringTranslationTrait;
 
   /**
-   * The http client..
+   * The http client.
    *
    * @var \GuzzleHttp\ClientInterface
    */

@@ -1,4 +1,4 @@
-name: PHPUnit
+name: Tests
 
 # This repository is public. The workflow uses no stored secrets, runs with a
 # read-only token, and never uses pull_request_target. Third-party actions
@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: phpunit-${{ github.ref }}
+  group: tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -73,3 +73,36 @@ jobs:
         env:
           SIMPLETEST_DB: mysql://root:root@127.0.0.1:3306/drupal
         run: scripts/tests/phpunit.sh
+
+  lint:
+    name: PHPCS and PHPStan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        # The lowest PHP the sites run, so PHPStan flags syntax that 8.3
+        # does not support.
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: gd, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache Composer downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-8.3-${{ hashFiles('composer.json') }}
+          restore-keys: composer-8.3-
+
+      - name: Build the test site
+        run: scripts/tests/setup.sh --fresh
+
+      - name: Run PHPCS and PHPStan
+        run: scripts/tests/lint.sh

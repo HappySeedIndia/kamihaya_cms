@@ -194,7 +194,7 @@ function kamihaya_cms_views_extension_query_reduce_duplicate_term_alter(Alterabl
   foreach ($fields as $name => $field) {
     if (strpos($name, 'parent_tid') === FALSE && !in_array($field['field'], $field_names)) {
       continue;
-    };
+    }
     if (array_key_exists($name, $order_by)) {
       $index = array_search($name, $order_by_keys);
       $order_by_keys[$index] = "{$field['table']}.{$field['field']}";
@@ -218,7 +218,7 @@ function kamihaya_cms_views_extension_query_reduce_duplicate_node_alter(Alterabl
   foreach ($fields as $name => $field) {
     if (!in_array($field['field'], $field_names)) {
       continue;
-    };
+    }
     if (array_key_exists($name, $order_by)) {
       $index = array_search($name, $order_by_keys);
       $order_by_keys[$index] = "{$field['table']}.{$field['field']}";

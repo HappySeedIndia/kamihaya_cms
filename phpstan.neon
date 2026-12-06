@@ -1,0 +1,24 @@
+includes:
+  - phpstan-baseline.neon
+
+parameters:
+  level: 2
+  # Analyse as PHP 8.3, the lowest PHP the sites run.
+  phpVersion: 80300
+  paths:
+    - modules
+    - themes
+    - kamihaya_cms.profile
+    - kamihaya_cms.install
+  fileExtensions:
+    - php
+    - module
+    - inc
+    - install
+    - profile
+    - theme
+  excludePaths:
+    # pew-only module. Its dependencies (tamper, feeds_tamper) are not in
+    # composer.json, so PHPStan cannot load their classes.
+    - modules/kamihaya_cms_feeds_contentserv
+  treatPhpDocTypesAsCertain: false

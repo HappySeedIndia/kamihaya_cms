@@ -1,11 +1,8 @@
 <?php
 
-use Drupal\user\Entity\User;
-use Drupal\shortcut\Entity\Shortcut;
-
 /**
  * @file
- * Install, update and uninstall functions for the profilename install profile.
+ * Install, update and uninstall functions for the kamihaya_cms profile.
  */
 
 /**
@@ -22,11 +19,13 @@ function kamihaya_cms_install() {
     ->set('default', 'kamihaya_digitalagency')
     ->set('admin', 'gin')
     ->save();
-  // Use admin theme while editing the content
+  // Use admin theme while editing the content:
+  // @code
   // \Drupal::configFactory()
   //   ->getEditable('node.settings')
   //   ->set('use_admin_theme', 'true')
   //   ->save();
+  // @endcode
 }
 
 /**
