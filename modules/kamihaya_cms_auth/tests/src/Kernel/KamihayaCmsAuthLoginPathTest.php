@@ -2,18 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\KamihayaCMS\Kernel;
+namespace Drupal\Tests\kamihaya_cms_auth\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Test description.
- *
- * @group kamihaya_cms_auth
+ * Tests the login paths that kamihaya_cms_auth replaces.
  */
+#[Group('kamihaya_cms_auth')]
+#[RunTestsInSeparateProcesses]
 final class KamihayaCmsAuthLoginPathTest extends KernelTestBase {
 
   use UserCreationTrait;
@@ -24,6 +26,7 @@ final class KamihayaCmsAuthLoginPathTest extends KernelTestBase {
   protected static $modules = [
     'system',
     'user',
+    'path_alias',
     'kamihaya_cms_auth',
   ];
 
@@ -34,6 +37,7 @@ final class KamihayaCmsAuthLoginPathTest extends KernelTestBase {
     parent::setUp();
     $this->installEntitySchema('user');
     $this->installConfig('user');
+    $this->installEntitySchema('path_alias');
   }
 
   /**

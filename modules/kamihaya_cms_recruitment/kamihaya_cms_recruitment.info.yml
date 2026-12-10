@@ -27,3 +27,4 @@ dependencies:
   - 'password_policy:password_policy'
   - 'svg_image:svg_image'
   - 'webform:webform'
+  - 'kamihaya_cms:kamihaya_cms_common'

@@ -92,11 +92,11 @@ function kamihaya_cms_menu_icon_update_10002() {
 /**
  * Migrate menu icon attribute keys from underscores to hyphens.
  *
- * menu_link_attributes 1.10.0 drops attribute names that contain underscores
- * (after stripping the "container_" prefix) at render time, so the five menu
- * icon attributes are renamed to hyphenated names. Existing menu links store
- * their values under the old keys in link.options.attributes; this migrates
- * them so no data is orphaned.
+ * The menu_link_attributes module 1.10.0 drops attribute names that contain
+ * underscores (after stripping the "container_" prefix) at render time, so the
+ * five menu icon attributes are renamed to hyphenated names. Existing menu
+ * links store their values under the old keys in link.options.attributes; this
+ * migrates them so no data is orphaned.
  *
  * The menu_link_attributes.config side is handled by
  * menu_link_attributes_update_8004, which this update depends on (see

@@ -6,6 +6,7 @@ core_version_requirement: ^10 || ^11
 dependencies:
   - kamihaya_cms_ai:kamihaya_cms_ai
   - kamihaya_cms_loan_proposal_api:kamihaya_cms_loan_proposal_api
+  - kamihaya_cms:kamihaya_cms_common
 
 configure: kamihaya_cms_ai_loan_proposal_draft.settings
 

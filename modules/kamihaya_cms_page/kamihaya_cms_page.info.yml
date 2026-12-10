@@ -11,3 +11,4 @@ dependencies:
   - 'drupal:user'
   - 'metatag:metatag'
   - 'pathauto:pathauto'
+  - 'kamihaya_cms:kamihaya_cms_common'
